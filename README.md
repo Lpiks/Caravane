@@ -1,124 +1,162 @@
-# 🚐 Kouini Caravane
+# Kouini Caravane — Interactive 3D Parametric Vehicle Studio & Fleet OS
 
-> Interactive 3D Caravan Customization Studio, Showroom, and Fleet Inventory Management Platform.
-
-Kouini Caravane is a premium, full-stack web application designed for interactive vehicle customization. It features an advanced **3D Studio** built on WebGL (React Three Fiber & Three.js), a public interactive **Showroom**, and a comprehensive **Admin Dashboard** to control inventory, design custom chassis primitives, and manage customer submissions.
-
----
-
-## 🚀 Key Features
-
-### 🎨 3D Customization Studio (Procedural Engine)
-* **100% Procedural Generation:** The 3D engine uses pure math and parametric geometry (no `.glb` or `.gltf` files). Components scale, rotate, and render instantly.
-* **Interactive Turntable View:** Place, rotate, and snap modular elements (beds, kitchens, bathrooms) inside the selected van chassis.
-* **Live Physics & Metrics Calculator:** Dynamically computes weight distributions, floor heights, solar wattage, water capacity, and winterization levels in real-time.
-* **Save & Submit Build:** Client builds are submitted to the admin database alongside contact details and specific requirements.
-
-### 🌟 Interactive Showroom
-* **3D Templates Showcase:** View preset layouts in standard orthographic and orbital camera angles.
-* **Environment Controls:** Live lighting overrides, day/night scene toggles, and dynamic headlights control.
-* **Next-Gen Vertical Navigation:** Fully responsive scroll-snapped transitions for exploring caravan categories.
-
-### 🚐 Fleet & Expeditions Platform
-* **Live Inventory:** Browse custom builds currently available for sale or expedition rental.
-* **Craft & Brand Experience:** Showcasing the "Hand-built in Chéraga" process and off-grid Sahara expedition capabilities.
-
-### 🔒 Admin Dashboard
-* **Submissions Inbox:** View client design submissions, inspect detailed layout specifications, and review bills of materials.
-* **Chassis & Component Builders:** Procedural CAD-like primitive builders to add new chassis and modular parts.
-* **PDF Bill of Materials (BOM) Generator:** Export design specifications into high-quality PDFs with custom metadata.
-* **Mobile-Responsive Controllers:** Optimized single-pane tab switchers and scrollbars for admin users on smartphones.
+<p align="center">
+  <img src="https://img.shields.io/badge/3D_Engine-React_Three_Fiber-000000?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Three.js" />
+  <img src="https://img.shields.io/badge/WebGL-Three.js_r160-049EF4?style=for-the-badge&logo=three.js&logoColor=white" alt="Three.js" />
+  <img src="https://img.shields.io/badge/Frontend-Next.js_14_React_19-000000?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" />
+  <img src="https://img.shields.io/badge/State-Zustand_Reactive-443E38?style=for-the-badge&logo=react&logoColor=white" alt="Zustand" />
+  <img src="https://img.shields.io/badge/Backend-Node.js_Express-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Database-MongoDB_Mongoose-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/PDF_Engine-jsPDF_Automated_BOM-E11D48?style=for-the-badge" alt="jsPDF" />
+</p>
 
 ---
 
-## 🛠️ Technology Stack
+## Executive Summary
 
-### Frontend (`/client`)
-* **Core:** Next.js (React 19), JavaScript (ES6+)
-* **Styling:** TailwindCSS, Custom HSL Hues
-* **3D WebGL:** React Three Fiber, React Three Drei, Three.js
-* **Animations:** Framer Motion, GSAP
-* **State Management:** Zustand
-* **Utilities:** jsPDF, html2canvas (automated PDF reports)
+**Kouini Caravane** is an interactive, WebGL-powered 3D vehicle customization studio, digital showroom, and manufacturing fleet management platform built for custom overland expedition vehicles and camper van conversions.
 
-### Backend (`/server`)
-* **Framework:** Node.js, Express (REST API)
-* **Database:** MongoDB Atlas, Mongoose ODM
-* **Security:** JWT (JSON Web Tokens), bcryptjs
-* **CORS:** Configuration for production cross-origin resource sharing
+Unlike standard e-commerce configurators reliant on heavy, pre-baked `.gltf` or `.glb` 3D files, Kouini Caravane implements a **100% procedural parametric 3D geometry engine** built directly in **React Three Fiber (R3F)** and **Three.js**. Every chassis, bulkhead, interior partition, modular furniture element, and roof-rack accessory is computed and rendered in real-time using mathematical primitives. This guarantees zero 3D model download wait times, sub-second scene transitions, and instant adaptation to arbitrary chassis dimensions (Mercedes Sprinter, Ford Transit, Iveco Daily).
 
 ---
 
-## 📂 Project Structure
+## System Architecture
 
-```bash
-Kouini Caravane/
-├── client/                 # Next.js Frontend Application
-│   ├── src/
-│   │   ├── app/            # Next.js Pages & Admin Viewports
-│   │   ├── components/     # UI & WebGL 3D Canvas Components
-│   │   ├── store/          # Zustand State Stores
-│   │   └── utils/          # Client-side Utilities (PDF Generator, etc.)
-│   ├── .env.example        # Client environment variables blueprint
-│   └── package.json
-└── server/                 # Express API Backend
-    ├── src/
-    │   ├── config/         # MongoDB Connections
-    │   ├── controllers/    # API Controllers (Vehicles, Chassis, Templates, Submissions)
-    │   ├── models/         # Mongoose Database Schemas
-    │   └── routes/         # Express Router Handlers
-    ├── .env.example        # Server environment variables blueprint
-    ├── update_chassis_pro.js # DB Migration script for procedural chassis data
-    └── package.json
+```mermaid
+flowchart TD
+    subgraph WebGLViewport["🎨 WebGL 3D Studio (React Three Fiber • Three.js)"]
+        SceneGraph["Dynamic 3D Scene Graph (Canvas & OrbitControls)"]
+        ParametricMesh["Procedural Geometry Generator (Chassis & Part Primitives)"]
+        LightingRig["Environment Rig (Day/Night HDR, Headlights, Shadow Maps)"]
+        SnapGrid["3D Bounding-Box Grid Snapping & Collision Detection"]
+    end
+
+    subgraph ClientUI["⚡ Next.js 14 Frontend Cockpit"]
+        Showroom["Interactive 3D Showroom & Category Walkthrough"]
+        Customizer["Customizer Toolbar (Chassis, Layouts, Materials)"]
+        BOMGenerator["Automated PDF Bill of Materials (jsPDF Engine)"]
+        ReactiveStore["Zustand Physics & Specification State Store"]
+    end
+
+    subgraph BackendGateway["🛡️ Express 5 API & Services"]
+        Auth["Admin JWT Security & RBAC (Bcrypt)"]
+        CatalogAPI["Chassis & Modular Parts Registry"]
+        SubmissionAPI["Client Customization & Lead Ingestion"]
+        FleetAPI["Showroom Inventory & Expedition Fleet Engine"]
+    end
+
+    subgraph Persistence["💾 Persistence Layer"]
+        MongoDB[("MongoDB Atlas (Mongoose ODM)")]
+    end
+
+    WebGLViewport <--> ReactiveStore
+    ClientUI <--> ReactiveStore
+    ClientUI -->|"REST API (HTTPS)"| BackendGateway
+    BackendGateway <--> Persistence
 ```
 
 ---
 
-## 💻 Local Development
+## Core Technical & Mathematical Innovations
+
+### 1. 100% Procedural Parametric 3D Engine
+* **Asset-Free Geometry:** The 3D studio generates vehicle chassis and interior layouts mathematically without external 3D meshes. Wall thicknesses, wheel wells, roof curvature, window cutouts, and door frames scale programmatically based on real manufacturer blueprints ($L_1H_1$ to $L_4H_3$).
+* **Modular Volumetric Snapping:** Interior furniture (berths, modular kitchen galleys, wet baths, solar battery banks) dynamically align and snap to internal floor grids with collision boundary checks.
+* **Real-time Vehicle Physics Telemetry:**
+  * Dynamic center-of-gravity and gross axle weight distribution calculations.
+  * Real-time calculation of fresh/grey water tank capacities ($L$) and battery autonomy ($kWh$ / solar panel surface wattage).
+  * Winterization rating estimation based on wall insulation thickness and window surface ratios.
+
+### 2. High-Fidelity 3D Showroom & Lighting Architecture
+* **Cinematic Lighting Shaders:** Real-time day-to-night environment transitions, procedural starfields, and directional spotlights simulating functioning vehicle headlights and interior ambient LED strips.
+* **Vertical Scroll-Snapped Navigation:** Smooth orthographic-to-orbital camera interpolation using **Framer Motion** and **GSAP**, allowing visitors to transition smoothly between vehicle exterior showcases and interior walk-throughs.
+
+### 3. Automated PDF Engineering Bill of Materials (BOM)
+* **Single-Click Production Export:** Direct client-side generation of high-resolution, multi-page technical specification sheets via **jsPDF** and **html2canvas**.
+* **Factory Execution Data:** Includes chosen chassis code, exact component coordinates, estimated unladen weight, electrical/plumbing schematics, and itemized material cost breakdowns for workshop fabrication.
+
+### 4. Admin Fleet Management & Primitive Designer
+* **Interactive Chassis Builder:** Allows shop administrators to adjust wheelbase, track width, interior height, and overhang dimensions via live sliders without writing code.
+* **Lead & Spec Inbox:** Centralized management of submitted customer build configurations with exportable fabrication dossiers.
+
+---
+
+## Project Structure
+
+```text
+Kouini Caravane/
+├── client/                      # Next.js Frontend Application
+│   ├── src/
+│   │   ├── app/                 # Next.js Pages (Showroom, Studio, Admin)
+│   │   ├── components/
+│   │   │   ├── 3d/              # React Three Fiber Canvas, Primitives, Lighting
+│   │   │   ├── studio/          # Modular placement controls, telemetry HUD
+│   │   │   └── ui/              # Bespoke UI controls, modals, sliders
+│   │   ├── store/               # Zustand state stores (scene, vehicle, BOM)
+│   │   └── utils/               # jsPDF exporter, procedural math helpers
+│   ├── .env.example             # Client environment blueprint
+│   └── package.json
+│
+├── server/                      # Express API Backend
+│   ├── src/
+│   │   ├── config/              # MongoDB connection pool
+│   │   ├── controllers/         # Vehicle, Chassis, and Submission controllers
+│   │   ├── models/              # Mongoose Schemas (Vehicle, BuildSubmission)
+│   │   └── routes/              # Express REST routing
+│   ├── update_chassis_pro.js    # DB migration for procedural chassis blueprints
+│   ├── .env.example             # Backend environment blueprint
+│   └── package.json
+```
+
+---
+
+## Quickstart & Local Development
 
 ### Prerequisites
-* Node.js (v18+)
-* MongoDB Local Instance or Atlas Account
+* **Node.js** >= 18.0.0
+* **MongoDB** (Local instance or MongoDB Atlas connection string)
 
-### 1. Run the Backend Server & Migrate Data
+### 1. Backend Server Setup
 ```bash
 cd server
 npm install
 
-# Create .env file based on .env.example and populate variables
-# IMPORTANT: Run the migration script to populate the procedural DB (Sprinter/Transit data)
+# Configure environment variables
+cp .env.example .env
+
+# Run database seed to populate procedural chassis dimensions
 node update_chassis_pro.js
 
+# Start backend server
 npm run dev
+# Server boots on http://localhost:5000
 ```
-*The server will boot on `http://localhost:5000`.*
 
-### 2. Run the Next.js Frontend
+### 2. Next.js Frontend Setup
 ```bash
-cd client
+cd ../client
 npm install
 
-# Create .env file based on .env.example
+# Configure environment variables
+cp .env.example .env.local
+
+# Launch development server
 npm run dev
+# Frontend boots on http://localhost:3000
 ```
-*The client will start on `http://localhost:3000`.*
 
 ---
 
-## ☁️ Deployment
+## Deployment Blueprint
 
-### Backend Server (Render / VPS)
-1. Set **Root Directory** to `server`.
-2. **Build Command:** `npm install`
-3. **Start Command:** `node src/server.js`
-4. Define Env Variables: `MONGODB_URI`, `PORT`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `CLIENT_URL`.
-
-### Frontend Web (Vercel)
-1. Set **Root Directory** to `client`.
-2. **Framework Preset:** `Next.js`
-3. Define Env Variable: `NEXT_PUBLIC_API_URL` (points to your deployed backend URL).
+* **Frontend (Vercel):** Root directory `client`, framework preset `Next.js`, environment variable `NEXT_PUBLIC_API_URL`.
+* **Backend (VPS / Render):** Root directory `server`, build command `npm install`, start command `node src/server.js`, environment variables `MONGODB_URI`, `PORT`, `JWT_SECRET`, `CLIENT_URL`.
 
 ---
 
-## 📄 License
-Created for **Kouini Caravane**. All rights reserved.
+## Author & Engineering Credits
+
+Architected and developed by **Abdelhadi Hammaz** ([@Lpiks](https://github.com/Lpiks))  
+*Senior Full-Stack & Systems Engineer • Co-founder, Stepping Stones Agency*
+
+Distributed under the **ISC License**.
